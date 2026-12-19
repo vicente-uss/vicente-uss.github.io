@@ -4,170 +4,312 @@
 <meta charset="utf-8">
 <title>Vicente Galleguillos</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vicente Galleguillos, software engineering student in Santiago, Chile. Projects in TypeScript, PostgreSQL and Python.">
+<meta name="description" content="Vicente Galleguillos, estudiante de Ingeniería Civil Informática en Santiago de Chile. Lideré AforoFit, un sistema para administrar el gimnasio de mi universidad.">
 <link rel="canonical" href="https://vicente-uss.github.io/">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://vicente-uss.github.io/">
 <meta property="og:title" content="Vicente Galleguillos">
-<meta property="og:description" content="Software projects, from requirements to tested product.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23087a48' stroke-width='7'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<meta property="og:description" content="En 3 semanas hicimos un sistema para administrar el gimnasio de mi universidad.">
+<meta property="og:image" content="https://vicente-uss.github.io/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23AD1726' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a2b);--ink:light-dark(#10233a,#eaf1f8);--soft:light-dark(#4b5d72,#a9bacb);--line:light-dark(#cfd9e3,#2b405a);--panel:light-dark(#e8f0f7,#13263d);--state:#087a48;--link:light-dark(#0b5bb5,#86bdff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#E9ECEE,#171B1F);--card:light-dark(#FBFCFC,#21262B);--ink:light-dark(#1B2126,#EEF1F3);--soft:light-dark(#4A545C,#B4BEC5);--line:light-dark(#C5CCD1,#3D464D);
+--red:#AD1726;--link:light-dark(#AD1726,#FF9DA6);
+--ok:light-dark(#145C3D,#8FE0B8);--okbg:light-dark(#DCEFE5,#17382A);--wait:light-dark(#694000,#FFD98A);--waitbg:light-dark(#FBEBC6,#3B2D10);--bad:light-dark(#8A1220,#FFB3BA);--badbg:light-dark(#F9DFE1,#43191F)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;margin:0;font-stretch:112%;font-weight:700;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,50px)}h3{font-size:22px;line-height:1.2}
-p{margin:0;max-width:66ch}a{color:var(--link);text-underline-offset:3px}img{display:block;width:100%;height:auto}
-.w{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,44px)}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-html[lang=es] .en,html[lang=en] .es{display:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0}
+h1,h2,h3{font-stretch:116%;font-weight:750;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,56px)}h3{font-size:clamp(23px,2.4vw,31px);line-height:1.15}
+p{max-width:62ch;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px;font-weight:600}a:hover{text-decoration-thickness:3px}
+img,video{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+html[lang=es] .en,html[lang=en] .es{display:none!important}
+.w{width:min(1320px,100%);margin:auto;padding-inline:clamp(18px,4vw,48px)}
+figcaption{margin-top:10px;font-size:16px;line-height:1.45;color:var(--soft);max-width:60ch}
+.shot{border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.copy{display:grid;gap:16px;align-content:start}
+.made{color:var(--soft);font-size:16px}
+
+nav{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;padding-block:12px}
+nav a{color:inherit;text-decoration:none;font-weight:500;font-size:17px;min-height:44px;display:inline-flex;align-items:center}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:750;font-stretch:116%}
+.lang{display:flex}.lang button{border:0;background:none;min-height:44px;min-width:40px;padding:0 6px;font-weight:500;color:var(--soft)}
+.lang [aria-pressed=true]{color:var(--ink);font-weight:750;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* Portada */
+h1{font-size:clamp(34px,5vw,68px);padding-block:clamp(18px,2.6vw,34px) clamp(24px,3vw,40px);max-width:21em}
+.hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr) minmax(0,1.14fr);gap:clamp(20px,2.6vw,36px);align-items:stretch;padding-bottom:clamp(48px,7vw,96px)}
+.hero .photo img{height:100%;object-fit:cover;object-position:60% 22%;border-radius:6px}
+.intro{display:flex;flex-direction:column;gap:16px;font-size:clamp(18px,1.45vw,20px)}
+.intro .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 22px}.links a{min-height:44px;display:inline-flex;align-items:center}
+.gate{background:#17613F;color:#fff;border-radius:6px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:14px;transition:background .35s}
+.gate.full{background:#B91A2A}
+.gate .count{display:flex;align-items:flex-end;gap:14px}
+.gate b{font-size:clamp(104px,11.5vw,172px);font-stretch:112%;font-weight:800;line-height:.76;letter-spacing:-.055em;font-variant-numeric:tabular-nums;padding-block:.06em}
+.gate .of{font-size:20px;line-height:1.25;font-weight:600}
+.people{max-width:440px;display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.people i{aspect-ratio:1;border-radius:50%;border:2px solid #fff;opacity:.45;transition:background .2s,opacity .2s}.people i.on{background:#fff;opacity:1}
+.gate output{min-height:3em;font-size:18px;line-height:1.45}
+.gate .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.gate button{min-height:52px;border-radius:6px;border:2px solid #fff;font-weight:700;font-size:17px;line-height:1.2;padding:6px 10px}
+.gate button:first-child{background:#fff;color:#1B2126}.gate button:last-child{background:none}
+.gate button:active{transform:translateY(2px)}.gate button:disabled{opacity:.5}.gate :focus-visible{outline-color:#fff}
+
+section{padding-block:clamp(56px,8vw,120px)}
+.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:start}
+.head .copy{font-size:clamp(18px,1.5vw,20px);padding-top:.3em}
+.gap{margin-top:clamp(36px,5vw,72px)}
+#aforofit{background:var(--card)}
+.swap{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);align-items:end}
+.swap .paper{border-radius:2px}
+.tv{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
+.pocket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.25fr);gap:clamp(24px,4vw,60px);align-items:start}.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);align-items:start}
+.phones img{border-radius:28px;box-shadow:0 0 0 1px var(--line);aspect-ratio:400/870;object-fit:cover;object-position:top}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+video{border-radius:6px;background:#0C1F33;aspect-ratio:16/9}
+
+.how{border-top:6px solid var(--red)}
+.proj{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px clamp(28px,5vw,80px);margin-top:clamp(44px,6vw,88px);align-items:start}
+#proyectos{background:var(--card)}
+
+.demo{border-radius:6px;background:var(--bg);padding:clamp(16px,2.2vw,28px);display:grid;gap:16px;font-size:17px}
+.demo button{min-height:46px;border-radius:6px;border:1.5px solid var(--ink);background:none;padding:4px 16px;font-weight:600;font-size:16px}
+.demo button.go{background:var(--red);border-color:var(--red);color:#fff}.demo button.go:hover{background:#8E1220}.demo button:disabled{opacity:.55;cursor:default}
+.demo button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}.left{justify-content:flex-start;gap:8px}
+.tick{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.tick input{width:20px;height:20px;margin:0;accent-color:var(--red)}
+.list{list-style:none;padding:0}.list li{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line)}
+.st{font-weight:600;font-size:16px;color:var(--soft);text-align:right}.st.ok{color:var(--ok)}.st.wait{color:var(--wait)}.st.bad{color:var(--bad)}
+.note{padding:11px 14px;border-radius:4px;font-size:17px;line-height:1.4}.note.ok{background:var(--okbg);color:var(--ok)}.note.wait{background:var(--waitbg);color:var(--wait)}.note.bad{background:var(--badbg);color:var(--bad)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.cols>div{display:grid;gap:12px;align-content:start}
+.big{font-size:54px;font-weight:800;font-stretch:112%;line-height:1;letter-spacing:-.04em}
+
+footer{background:var(--red);color:#fff;padding-block:clamp(52px,7vw,96px) 32px}
+footer a{color:#fff}footer :focus-visible{outline-color:#fff}
+.mail{display:inline-block;margin-top:20px;font-size:clamp(19px,3.5vw,44px);font-weight:650;letter-spacing:-.02em;overflow-wrap:anywhere}
+footer .links{display:flex;gap:26px;margin-top:16px;font-size:19px}
+.fine{margin-top:56px;font-size:15px}
+
+@media(max-width:1060px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.gate{grid-column:1/-1;grid-row:1}.hero .photo img{max-height:520px}.pocket{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){body{font-size:17px}.head,.tv,.two,.proj,.swap{grid-template-columns:minmax(0,1fr)}
+.hero{grid-template-columns:minmax(0,1fr)}.intro{grid-row:1}.gate{grid-row:2}.intro .links{margin-top:0}.hero .photo img{max-height:none}
+nav{gap:0 16px}nav a{font-size:15px}nav a[href='#contacto']{display:none}nav a:first-child{font-size:17px}nav a:first-child{flex:1 0 60%}.lang{order:-1}nav a:first-child{order:-2}.lang button{min-width:40px}
+.swap .paper{width:62%}
+.phones{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*clamp(18px,4vw,48px));padding:2px clamp(18px,4vw,48px) 8px;flex-wrap:nowrap}.phones figure{flex:0 0 64%;scroll-snap-align:center}}
+@media(max-width:480px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-#top{background:var(--state);color:#fff;transition:background-color .45s}
-#top a{color:#fff}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:14px}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
-nav a:first-child{font-weight:700;margin-right:auto}
-.lang{display:flex;border:1px solid #fff;border-radius:6px;overflow:hidden}
-.lang button{min-height:44px;min-width:48px;font:600 15px Archivo,sans-serif;border:0;background:none;color:#fff;cursor:pointer}
-.lang [aria-pressed=true]{background:#fff;color:#10233a}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(20px,4vw,48px) clamp(40px,6vw,76px)}
-h1{font-size:clamp(38px,5vw,60px)}
-.hero p{font-size:19px;margin-top:20px}
-.sim{display:grid;gap:18px;justify-items:center;text-align:center}
-.ring{position:relative;width:min(100%,400px)}.ring svg{display:block;width:100%}
-.ring circle{fill:none;stroke-width:19;stroke:rgb(255 255 255/.24);transition:stroke .25s}.ring circle.on{stroke:#fff}
-.num{position:absolute;inset:0;display:grid;place-content:center;gap:4px}
-.num b{font-size:clamp(84px,12vw,138px);line-height:.85;font-stretch:88%;font-weight:700;font-variant-numeric:tabular-nums}
-.num span{font-size:18px}
-.sim output{min-height:3.2em;font-size:17px;max-width:38ch}
-.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btns button{min-height:50px;padding:0 22px;font:600 17px Archivo,sans-serif;border-radius:8px;cursor:pointer;border:2px solid #fff;background:#fff;color:#10233a}
-.btns button+button{background:none;color:#fff}.btns button:active{transform:translateY(2px)}.btns button:disabled{opacity:.5;cursor:default}
-.sim small{font-size:14px;max-width:44ch}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.ring{width:min(100%,290px)}}
-</style>
-<header id="top"><div class="w">
-<nav aria-label="Principal"><a href="#top">Vicente Galleguillos</a><a href="#aforofit">AforoFit</a><a href="#mas"><span class="es">Más proyectos</span><span class="en">More projects</span></a><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+<header id="top" class="w">
+<nav aria-label="Principal"><a href="#top">Vicente Galleguillos</a><a href="#aforofit">AforoFit</a><a href="#asistente"><span class="es">Asistente con IA</span><span class="en">AI assistant</span></a><a href="#proyectos"><span class="es">Más proyectos</span><span class="en">More projects</span></a><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
 <div class="lang"><button type="button" id="b-es" aria-pressed="true" aria-label="Español">ES</button><button type="button" id="b-en" aria-pressed="false" aria-label="English">EN</button></div></nav>
+<h1><span class="es">En 3 semanas hicimos un sistema para administrar el gimnasio de mi universidad</span><span class="en">In 3 weeks we built a system to run my university’s gym</span></h1>
 <div class="hero">
-<div>
-<h1><span class="es">Convierto procesos en papel en software que funciona</span><span class="en">I turn paper processes into working software</span></h1>
-<p class="es">Soy Vicente Galleguillos, estudiante de Ingeniería Civil Informática en la Universidad San Sebastián, en Santiago de Chile. Trabajo desde la entrevista con el usuario hasta las pruebas.</p>
-<p class="en">I'm Vicente Galleguillos, a software engineering student at Universidad San Sebastián in Santiago, Chile. I work from the first user interview through to testing.</p>
-<p class="es">Este contador imita las reglas de ingreso de AforoFit, mi proyecto principal. Pasa credenciales hasta llenar la sala.</p>
-<p class="en">This counter mimics the entry rules of AforoFit, my main project. Tap cards until the gym is full.</p>
+<figure class="photo"><img src="img/expo.webp" width="740" height="925" alt="Vicente junto al afiche de AforoFit en la expo de proyectos / Vicente next to the AforoFit poster at the project expo"></figure>
+<div class="intro">
+<p class="es">Soy Vicente Galleguillos, estudiante de Ingeniería Civil Informática en la Universidad San Sebastián, en Santiago de Chile. Lideré el equipo de cinco que hizo AforoFit.</p>
+<p class="en">I’m Vicente Galleguillos, a computer engineering student at Universidad San Sebastián in Santiago, Chile. I led the team of five that built AforoFit.</p>
+<p class="es">Programo con Claude Code y Codex. También hago integraciones con APIs y asistentes con IA.</p>
+<p class="en">I build with Claude Code and Codex. I also work on API integrations and AI assistants.</p>
+<p class="es">El contador funciona como la entrada del gimnasio. Pasa credenciales hasta que se llene.</p>
+<p class="en">The counter works like the gym entrance. Tap cards until it fills up.</p>
+<div class="links"><a href="mailto:vicenteignolivares@gmail.com"><span class="es">Escríbeme</span><span class="en">Email me</span></a><a href="https://www.linkedin.com/in/vicente-galleguillos-950876209/">LinkedIn</a><a href="https://github.com/vicente-uss">GitHub</a></div>
 </div>
-<div class="sim">
-<div class="ring"><svg viewBox="0 0 400 400" aria-hidden="true" id="seg"></svg><div class="num"><b id="n">18</b><span><span class="es">de 20 personas</span><span class="en">of 20 people</span></span></div></div>
-<div class="btns"><button type="button" id="in"><span class="es">Pasar credencial</span><span class="en">Tap a card</span></button><button type="button" id="out"><span class="es">Sale una persona</span><span class="en">Someone leaves</span></button></div>
+<div class="gate" id="gate">
+<div class="count"><b id="n">18</b><span class="of"><span class="es">de 20<br>personas</span><span class="en">of 20<br>people</span></span></div>
+<div class="people" id="people" aria-hidden="true"></div>
 <output id="msg" aria-live="polite"></output>
+<div class="btns"><button type="button" id="in"><span class="es">Pasar credencial</span><span class="en">Tap a card</span></button><button type="button" id="out"><span class="es">Sale una persona</span><span class="en">Someone leaves</span></button></div>
 </div>
-</div></div></header>
+</div>
+</header>
 
-<style>
-section{padding-block:clamp(56px,8vw,104px)}
-.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
-.lead p{font-size:19px}
-.prize{margin-top:16px;font-weight:600}
-.big{margin-top:clamp(28px,4vw,48px)}.big img{border-radius:10px}
-figure{margin:0}figcaption{margin-top:12px;color:var(--soft);font-size:16px;max-width:66ch}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:clamp(28px,4vw,48px)}
-.pair img{border:1px solid var(--line);border-radius:8px}
-@media(max-width:760px){.lead,.pair{grid-template-columns:minmax(0,1fr)}}
-</style>
 <main>
 <section id="aforofit"><div class="w">
-<div class="lead"><div><h2><span class="es">AforoFit: el gimnasio de la universidad, sin papel</span><span class="en">AforoFit: the university gym, without paper</span></h2>
-<p class="prize es">Mejor Proyecto Integrador de Ingeniería de Software, USS 2026</p><p class="prize en">Best Integrative Project in Software Engineering, USS 2026</p></div>
-<div><p class="es">Los ingresos se anotaban a mano y se traspasaban a Excel. Nadie sabía cuántas personas seguían adentro. Ahora el alumno pasa su credencial, el sistema valida certificado, horario y cupo, y le muestra la rutina del día en el celular.</p>
-<p class="en">Entries were written by hand and copied into Excel. Nobody knew how many people were still inside. Now students tap their card, the system checks certificate, schedule and capacity, and their workout for the day appears on their phone.</p></div></div>
-<figure class="big"><img src="img/aforo.webp" width="1600" height="900" alt="Pantalla de AforoFit con 20 de 20 personas y el turno 07 llamado / AforoFit screen showing 20 of 20 people and turn 07 being called"><figcaption><span class="es">Pantalla pública con la sala llena. Cuando alguien sale, llama al siguiente turno sin que nadie actualice la página.</span><span class="en">Public display with the gym full. When someone leaves, it calls the next turn with no page refresh.</span></figcaption></figure>
-<div class="pair">
-<figure><img src="img/recepcion.webp" width="1280" height="860" alt="Recepción de AforoFit esperando una credencial / AforoFit front desk waiting for a card"><figcaption><span class="es">Recepción. El lector USB escribe el código de la tarjeta como si fuera un teclado, así que no hay que instalar nada.</span><span class="en">Front desk. The USB reader types the card code like a keyboard, so there is nothing to install.</span></figcaption></figure>
-<figure><img src="img/profesor.webp" width="1280" height="900" alt="Panel del profesor con pendientes del día / Instructor dashboard with today's pending items"><figcaption><span class="es">Panel del profesor. Primero lo pendiente de hoy: certificados por vencer, préstamos y máquinas en mantención.</span><span class="en">Instructor dashboard. Today's pending items come first: expiring certificates, loans and machines under repair.</span></figcaption></figure>
+<div class="head">
+<h2><span class="es">AforoFit, un sistema completo para el gimnasio USS Bellavista</span><span class="en">AforoFit, a complete system for the USS Bellavista gym</span></h2>
+<div class="copy">
+<p class="es"><strong>Ganó el premio al Mejor Proyecto Integrador de Ingeniería de Software USS 2026.</strong></p>
+<p class="en"><strong>It won Best Integrative Project in Software Engineering, USS 2026.</strong></p>
+<p class="es">Mi rol: entrevisté al encargado, definí qué se construía y saqué adelante la versión final. Terminamos los 27 requisitos prioritarios y los probamos con 537 pruebas automáticas.</p>
+<p class="en">My role: I interviewed the gym manager, decided what we built and drove the final version home. We finished all 27 priority requirements, backed by 537 automated tests.</p>
+</div></div>
+
+<div class="swap gap">
+<figure><img class="paper" src="img/cuaderno.webp" width="642" height="744" loading="lazy" alt="Recreación de un cuaderno con nombres y horas de ingreso / Recreated notebook with names and entry times"><figcaption><span class="es">Antes: nombre y hora en papel, y después todo a Excel. Es una recreación.</span><span class="en">Before: name and time on paper, then everything into Excel. This is a recreation.</span></figcaption></figure>
+<figure><img class="shot" src="img/recepcion.webp" width="1120" height="688" loading="lazy" alt="Recepción de AforoFit con un ingreso aceptado / AforoFit front desk with an accepted entry"><figcaption><span class="es">Con AforoFit: pasas la credencial y sabe si entras, sales o esperas.</span><span class="en">With AforoFit: you tap your card and it knows if you’re going in, leaving or waiting.</span></figcaption></figure>
+</div>
+
+<figure class="gap"><video src="img/aforofit.mp4" poster="img/aforofit-poster.webp" width="1920" height="1080" controls muted playsinline preload="none" aria-label="Video de AforoFit / AforoFit video"></video><figcaption><span class="es">El recorrido completo en 1 minuto y 18 segundos. No tiene sonido.</span><span class="en">The full tour in 1 minute 18 seconds, in Spanish. No sound.</span></figcaption></figure>
+
+<div class="tv gap">
+<figure><img class="shot" src="img/aforo.webp" width="1600" height="900" loading="lazy" alt="Pantalla pública con 20 de 20 personas y el turno 07 llamado / Public display with 20 of 20 people and turn 07 called"></figure>
+<div class="copy"><h3><span class="es">Todos ven si queda espacio</span><span class="en">Everyone can see if there’s room</span></h3>
+<p class="es">El aforo aparece en la TV del gimnasio y en el celular de los alumnos. Si está lleno, pasas la credencial y recibes un turno. Cuando alguien sale, la pantalla llama al siguiente.</p>
+<p class="en">Occupancy shows on the gym’s TV and on students’ phones. If it’s full, you tap your card and get a turn. When someone leaves, the screen calls the next person.</p></div>
+</div>
+
+<div class="pocket gap">
+<div class="copy"><h3><span class="es">El resto va en el celular</span><span class="en">The rest is on your phone</span></h3>
+<p class="es">Al entrar ves tu rutina. Al salir respondes cómo te fue y las cargas se ajustan. El ranking muestra asistencia y récords.</p>
+<p class="en">You see your workout when you enter. On the way out you say how it went and the weights adjust. The ranking shows attendance and personal records.</p></div>
+<div class="phones" tabindex="0" role="region" aria-label="Pantallas del celular / Phone screens">
+<figure><img src="img/rutina.webp" width="400" height="888" loading="lazy" alt="Rutina del día con máquinas, series y peso / Today’s workout with machines, sets and weight"><figcaption><span class="es">La rutina de hoy</span><span class="en">Today’s workout</span></figcaption></figure>
+<figure><img src="img/proxima.webp" width="720" height="1480" loading="lazy" alt="Cargas ajustadas para la próxima sesión / Adjusted weights for the next session"><figcaption><span class="es">Respondió «me costó» y la carga bajó</span><span class="en">They said “it was hard” and the weight went down</span></figcaption></figure>
+<figure><img src="img/ranking.webp" width="388" height="848" loading="lazy" alt="Ranking de asistencia del mes / Monthly attendance ranking"><figcaption><span class="es">Ranking del mes</span><span class="en">This month’s ranking</span></figcaption></figure>
+</div>
+</div>
+
+<div class="tv gap">
+<figure><img class="shot" src="img/reportes.webp" width="1120" height="692" loading="lazy" alt="Reportes de certificados, ocupación y visitas / Certificate, occupancy and visit reports"></figure>
+<div class="copy"><h3><span class="es">El encargado lo revisa sin planillas</span><span class="en">The manager checks it without spreadsheets</span></h3>
+<p class="es">Los reportes salen en Excel o PDF. El sistema también tiene inscripción con certificado médico, préstamo de implementos, estado de las máquinas y reservas de la multicancha.</p>
+<p class="en">Reports export to Excel or PDF. The system also handles sign-up with medical certificates, equipment loans, machine status and sports court bookings.</p>
+<p class="made"><span class="es">Hecho con Next.js, TypeScript, PostgreSQL y Supabase.</span><span class="en">Built with Next.js, TypeScript, PostgreSQL and Supabase.</span></p></div>
 </div>
 </div></section>
 
-<style>
-#celular{background:var(--panel)}
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:44px;max-width:1010px;margin-inline:auto}
-.phones img{border-radius:22px;border:7px solid #10233a;background:#fff}
-@media(max-width:700px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;gap:18px}.phones figure{flex:0 0 74%;scroll-snap-align:center}}
-</style>
-<section id="celular"><div class="w"><h2><span class="es">La rutina se ajusta con una respuesta</span><span class="en">One answer adjusts the next workout</span></h2>
-<div class="phones" tabindex="0" role="region" aria-label="Pantallas del celular / Phone screens">
-<figure><img src="img/inscripcion.webp" width="360" height="740" alt="Elección de objetivo y nivel / Choosing goal and level"><figcaption><span class="es">El alumno elige objetivo y nivel al inscribirse.</span><span class="en">Students choose a goal and level when they sign up.</span></figcaption></figure>
-<figure><img src="img/rutina.webp" width="720" height="1480" alt="Rutina del día con máquinas y pesos / Workout of the day with machines and weights"><figcaption><span class="es">Al entrar ve máquinas, pesos y ajustes, con aviso si una está en mantención.</span><span class="en">On entry they see machines, weights and settings, with a warning if one is under repair.</span></figcaption></figure>
-<figure><img src="img/proxima.webp" width="720" height="1480" alt="Cargas ajustadas para la próxima sesión / Adjusted weights for the next session"><figcaption><span class="es">Al salir responde «me costó» y las cargas bajan para la próxima vez.</span><span class="en">On the way out they answer “it was hard” and the weights go down for next time.</span></figcaption></figure>
+<section id="asistente"><div class="w">
+<div class="head">
+<h2><span class="es">Un asistente con IA para familias de acogida</span><span class="en">An AI assistant for foster families</span></h2>
+<div class="copy">
+<p class="es">Primero revisa si el mensaje describe un riesgo. Si lo hay, muestra a quién llamar. Si no, busca en 16 documentos y cita de dónde salió la respuesta. Cuando no encuentra información suficiente, lo dice.</p>
+<p class="en">First it checks whether the message describes a risk. If it does, it shows who to call. If not, it searches 16 documents and cites where the answer came from. When it can’t find enough information, it says so.</p>
+</div></div>
+<figure class="gap"><video src="img/asistente.mp4" poster="img/asistente-poster.webp" width="1920" height="1080" controls muted playsinline preload="none" aria-label="Video del asistente / Assistant video"></video><figcaption><span class="es">28 segundos, sin sonido. Las respuestas del video son de demostración.</span><span class="en">28 seconds, in Spanish, no sound. The answers in the video are demo answers.</span></figcaption></figure>
+<div class="two gap">
+<figure><img class="shot" src="img/asistente-fuente.webp" width="1600" height="1000" loading="lazy" alt="Extracto del documento que respalda una respuesta / Document excerpt behind an answer"><figcaption><span class="es">Cada cita abre el texto que se usó.</span><span class="en">Each citation opens the text that was used.</span></figcaption></figure>
+<figure><img class="shot" src="img/asistente-riesgo.webp" width="1600" height="1000" loading="lazy" alt="Mensaje de riesgo derivado a canales de ayuda / Risk message referred to help channels"><figcaption><span class="es">Ante un posible maltrato no responde la IA: aparecen los teléfonos de ayuda.</span><span class="en">When abuse is possible the AI doesn’t answer: help lines appear instead.</span></figcaption></figure>
+</div>
+<div class="head gap">
+<h3><span class="es">La IA falló y no nos avisó</span><span class="en">The AI failed and didn’t tell us</span></h3>
+<div class="copy">
+<p class="es">En la primera evaluación, el modelo no estaba respondiendo y solo actuaban las reglas de respaldo. Ahora cada evaluación registra quién tomó la decisión: la IA o las reglas.</p>
+<p class="en">In the first evaluation the model wasn’t responding and only the backup rules were working. Now every evaluation records who made the call: the AI or the rules.</p>
+<p class="es">Es un proyecto académico hecho con una compañera. Mi rol: trabajé en la evaluación, la búsqueda y el respaldo para cuando falla la IA. <a href="https://github.com/AngieSufle/asistente-rag-fae">Ver el código</a></p>
+<p class="en">It’s an academic project built with a teammate. My role: I worked on the evaluation, the search and the fallback for when the AI fails. <a href="https://github.com/AngieSufle/asistente-rag-fae">See the code</a></p>
+<p class="made"><span class="es">Hecho con Python, FastAPI y Gemini. Busca por significado y por palabras.</span><span class="en">Built with Python, FastAPI and Gemini. It searches by meaning and by keyword.</span></p>
+</div></div>
+</div></section>
+
+<section class="how"><div class="w head">
+<h2><span class="es">Cómo programo</span><span class="en">How I work</span></h2>
+<div class="copy">
+<p class="es">Uso Claude Code y Codex. Yo defino qué se construye y reviso el resultado. En AforoFit, las pruebas corren antes de integrar cada cambio.</p>
+<p class="en">I use Claude Code and Codex. I decide what gets built and review the result. In AforoFit, the tests run before each change is merged.</p>
+<p class="es">Partí hace un año en soporte TI y hoy también desarrollo software en el trabajo.</p>
+<p class="en">I started a year ago in IT support and now I also develop software at work.</p>
 </div></div></section>
 
-<style>
-.flow{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.flow li{position:relative;padding:26px 24px 0 0;border-top:6px solid var(--state);transition:border-color .45s}
-.flow li::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:6px solid var(--state);transition:border-color .45s}
-.flow p{margin-top:8px;color:var(--soft);font-size:16px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,80px)}
-.two p{margin-top:12px}
-@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr);border-left:6px solid var(--state)}.flow li{border:0;padding:0 0 28px 26px}.flow li::before{left:-14px;top:2px}.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="tecnica"><div class="w"><h2><span class="es">Las reglas viven en la base de datos</span><span class="en">The rules live in the database</span></h2>
-<ol class="flow">
-<li><h3><span class="es">Lector USB</span><span class="en">USB reader</span></h3><p><span class="es">Lee la credencial MIFARE. Hay QR y RUT de respaldo.</span><span class="en">Reads the MIFARE card, with QR code and national ID as backup.</span></p></li>
-<li><h3>Next.js, TypeScript</h3><p><span class="es">Una app web con vistas para alumno, profesor, administrador y pantalla pública.</span><span class="en">One web app with views for student, instructor, admin and public display.</span></p></li>
-<li><h3>PostgreSQL, Supabase</h3><p><span class="es">Valida cupo, horario y certificado. Cada rol accede solo a lo suyo, con seguridad por fila en todas las tablas.</span><span class="en">Checks capacity, schedule and certificate. Each role only reaches its own data, with row-level security on every table.</span></p></li>
-<li><h3><span class="es">Tiempo real</span><span class="en">Realtime</span></h3><p><span class="es">El cambio llega al celular y a la pantalla de aforo.</span><span class="en">The change reaches the phone and the occupancy display.</span></p></li>
-</ol>
-<div class="two">
-<div><h3><span class="es">Qué hice yo</span><span class="en">What I did</span></h3><p class="es">Fui jefe de proyecto de un equipo de cinco. Entrevisté al encargado del gimnasio, definí el alcance, construí la base de datos del flujo de ingreso y saqué adelante la versión final. Mis compañeros aportaron el prototipo de interfaz, parte del backend y pruebas.</p><p class="en">I was project lead for a team of five. I interviewed the gym manager, set the scope, built the database for the entry flow and drove the final version to completion. My teammates contributed the interface prototype, part of the backend and testing.</p></div>
-<div><h3><span class="es">Cómo sé que funciona</span><span class="en">How I know it works</span></h3><p class="es">Tiene 537 pruebas unitarias. Además, GitHub Actions levanta una base desechable, aplica las migraciones y recorre los flujos en tamaño celular y escritorio. Programo con agentes de IA (Claude Code y Codex), y estas pruebas son mi control sobre lo que producen.</p><p class="en">It has 537 unit tests. GitHub Actions also starts a disposable database, applies the migrations and walks through the flows at phone and desktop sizes. I code with AI agents (Claude Code and Codex), and these tests are how I check what they produce.</p></div>
-</div></div></section>
+<section id="proyectos"><div class="w">
+<h2><span class="es">Más proyectos</span><span class="en">More projects</span></h2>
 
-<style>
-#mas{background:#10233a;color:#fff}#mas a{color:#9fd0ff}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px clamp(24px,5vw,72px);padding-block:30px;border-top:1px solid #3a5069}
-.row:first-of-type{margin-top:36px}.row h3{font-size:clamp(22px,2.6vw,30px)}.row .t{margin-top:10px;color:#b9cbdc;font-size:16px}
-@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="mas"><div class="w"><h2><span class="es">Más proyectos</span><span class="en">More projects</span></h2>
-<div class="row"><h3><span class="es">Asistente RAG para familias de acogida</span><span class="en">RAG assistant for foster families</span></h3><div><p class="es">Responde dudas con 16 documentos validados y cita sus fuentes. Si detecta una situación de riesgo, deriva a canales de ayuda. Proyecto académico hecho con una compañera. <a href="https://github.com/AngieSufle/asistente-rag-fae">Ver el código</a></p><p class="en">Answers questions from 16 validated documents and cites its sources. If it detects a risky situation, it refers people to help channels. Academic project built with a teammate. <a href="https://github.com/AngieSufle/asistente-rag-fae">View the code</a></p><p class="t">Python, FastAPI, Gemini</p></div></div>
-<div class="row"><h3><span class="es">App de entrenamiento de fuerza</span><span class="en">Strength training app</span></h3><div><p class="es">App Android para atletas y entrenadores. Registra la sesión aunque no haya señal y sincroniza después. Está en desarrollo y tiene 616 pruebas automatizadas.</p><p class="en">Android app for athletes and coaches. It logs sessions without a signal and syncs later. In development, with 616 automated tests.</p><p class="t">React Native, Expo, SQLite, Supabase</p></div></div>
+<article class="proj"><div class="copy">
+<h3><span class="es">Una solicitud, tres cuentas</span><span class="en">One request, three accounts</span></h3>
+<p class="es">Llega una persona nueva y sus cuentas de Google Workspace, cPanel y Microsoft se crean con una sola solicitud. Lo mismo para cambiar una clave.</p>
+<p class="en">Someone new joins and their Google Workspace, cPanel and Microsoft accounts are created with a single request. Same for changing a password.</p>
+<p class="es">Trabajo en él como desarrollador. Esta demo es un boceto con datos inventados.</p>
+<p class="en">I work on it as a developer. This demo is a sketch with made-up data.</p>
+<p class="made"><span class="es">Java, Spring Boot y las APIs de los tres servicios.</span><span class="en">Java, Spring Boot and the APIs of all three services.</span></p>
+</div><div class="demo" id="d-acc"></div></article>
+
+<article class="proj"><div class="copy">
+<h3><span class="es">Registro de pasajeros con tarjeta NFC</span><span class="en">Passenger check-in with NFC cards</span></h3>
+<p class="es">Un prototipo para transporte de empresa. El pasajero pasa su tarjeta y operaciones ve quién subió. Si la van se queda sin señal, guarda los registros y los envía después.</p>
+<p class="en">A prototype for corporate transport. Passengers tap their card and operations sees who’s on board. If the van loses signal, it saves the records and sends them later.</p>
+<p class="made"><span class="es">Next.js, TypeScript, Supabase y Playwright.</span><span class="en">Next.js, TypeScript, Supabase and Playwright.</span></p>
+</div><div class="demo" id="d-nfc"></div></article>
+
+<article class="proj"><div class="copy">
+<h3><span class="es">AutoTest revisa tu código antes de subirlo</span><span class="en">AutoTest checks your code before you push</span></h3>
+<p class="es">Ya existen herramientas parecidas. La mía busca ser gratis, correr en tu computador y mostrar los errores de forma clara, como alternativa a GitHub Actions y a las herramientas de pago.</p>
+<p class="en">Similar tools exist. Mine aims to be free, run on your own computer and show errors clearly, as an alternative to GitHub Actions and paid tools.</p>
+<p class="es">Todavía lo estoy diseñando. Esta demo es un boceto.</p>
+<p class="en">I’m still designing it. This demo is a sketch.</p>
+</div><div class="demo" id="d-at"></div></article>
 </div></section>
 </main>
 
-<style>
-footer{background:var(--state);color:#fff;transition:background-color .45s;padding-block:clamp(52px,7vw,88px) 32px}
-footer a{color:#fff}
-.mail{display:inline-block;margin-top:22px;font-size:clamp(20px,3.6vw,38px);font-weight:600;overflow-wrap:anywhere}
-.ln{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px}.ln a{min-height:44px;display:inline-flex;align-items:center;font-size:18px}
-.note{margin-top:52px;font-size:14px}
-</style>
-<footer id="contacto"><div class="w"><h2><span class="es">Conversemos</span><span class="en">Let's talk</span></h2>
+<footer id="contacto"><div class="w"><h2><span class="es">Conversemos</span><span class="en">Let’s talk</span></h2>
 <a class="mail" href="mailto:vicenteignolivares@gmail.com">vicenteignolivares@gmail.com</a>
-<div class="ln"><a href="https://www.linkedin.com/in/vicente-galleguillos-950876209/">LinkedIn</a><a href="https://github.com/vicente-uss">GitHub</a></div>
-<p class="note es">AforoFit es un prototipo académico. Las personas y los datos de las pantallas son ficticios, y no es un sistema oficial de la universidad.</p><p class="note en">AforoFit is an academic prototype. The people and data on screen are fictitious, and it is not an official university system.</p></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/vicente-galleguillos-950876209/">LinkedIn</a><a href="https://github.com/vicente-uss">GitHub</a></div>
+<p class="fine es">AforoFit es un prototipo académico y no es un sistema oficial de la universidad. Las personas y los datos de las pantallas, demos y bocetos son ficticios.</p>
+<p class="fine en">AforoFit is an academic prototype and not an official university system. The people and data on the screens, demos and sketches are fictitious.</p></div></footer>
 
 <script>
 {
-const $=i=>document.getElementById(i),root=document.documentElement,CAP=20;
-let n=18,q=[],turn=6,last=null;
-const C=2*Math.PI*185,g=C/CAP;
-$('seg').innerHTML=Array.from({length:CAP},(_,i)=>`<circle cx="200" cy="200" r="185" stroke-dasharray="${g-9} ${C-g+9}" transform="rotate(${-90+i*18} 200 200)"/>`).join('');
-const T={
- es:{start:'Quedan 2 cupos.',in:k=>k?`Entrada registrada. ${k===1?'Queda 1 cupo.':`Quedan ${k} cupos.`}`:'Entrada registrada. La sala está llena.',wait:(t,l)=>`Sala llena. Se asigna el turno ${t}. En espera: ${l}.`,call:t=>`Salida registrada. Se llama al turno ${t} y entra.`,out:k=>`Salida registrada. Quedan ${k} cupos.`,out1:'Salida registrada. Queda 1 cupo.'},
- en:{start:'2 spots left.',in:k=>k?`Entry recorded. ${k===1?'1 spot left.':`${k} spots left.`}`:'Entry recorded. The gym is full.',wait:(t,l)=>`The gym is full. Turn ${t} assigned. Waiting: ${l}.`,call:t=>`Exit recorded. Turn ${t} is called and enters.`,out:k=>`Exit recorded. ${k} spots left.`,out1:'Exit recorded. 1 spot left.'}};
-last=t=>t.start;
-const draw=()=>{$('n').textContent=n;[...$('seg').children].forEach((c,i)=>c.classList.toggle('on',i<n));root.style.setProperty('--state',n>=CAP?'#c01f2e':'#087a48');$('out').disabled=n===0;$('msg').textContent=last(T[root.lang])};
-$('in').onclick=()=>{if(n<CAP){n++;const k=CAP-n;last=t=>t.in(k)}else{const a=++turn;q.push(a);const l=q.length;last=t=>t.wait(a,l)}draw()};
-$('out').onclick=()=>{if(q.length){const a=q.shift();last=t=>t.call(a)}else{n--;const k=CAP-n;last=k===1?t=>t.out1:t=>t.out(k)}draw()};
-const lang=l=>{root.lang=l;$('b-es').setAttribute('aria-pressed',l==='es');$('b-en').setAttribute('aria-pressed',l==='en');draw()};
+const $=i=>document.getElementById(i),root=document.documentElement,L=()=>root.lang,renders=[];
+const timers={},later=(k,steps)=>{(timers[k]||[]).forEach(clearTimeout);timers[k]=steps.map(([ms,f])=>setTimeout(f,ms))};
+
+/* Contador de aforo */
+{
+const CAP=20;let n=18,q=[],turn=6,last=t=>t.left(2);
+$('people').innerHTML='<i></i>'.repeat(CAP);
+const T={es:{left:k=>k===1?'Queda 1 cupo.':`Quedan ${k} cupos.`,full:'Entrada registrada. El gimnasio está lleno.',in:'Entrada registrada. ',out:'Salida registrada. ',wait:(a,l)=>`Está lleno. Te toca el turno ${a}. En espera: ${l}.`,call:a=>`Salió alguien. Entra el turno ${a}.`},
+en:{left:k=>k===1?'1 spot left.':`${k} spots left.`,full:'Entry recorded. The gym is full.',in:'Entry recorded. ',out:'Exit recorded. ',wait:(a,l)=>`It’s full. You get turn ${a}. Waiting: ${l}.`,call:a=>`Someone left. Turn ${a} goes in.`}};
+const draw=()=>{$('n').textContent=n;[...$('people').children].forEach((c,i)=>c.classList.toggle('on',i<n));$('gate').classList.toggle('full',n>=CAP);$('out').disabled=n===0;$('msg').textContent=last(T[L()])};
+$('in').onclick=()=>{if(n<CAP){const k=CAP-++n;last=t=>k?t.in+t.left(k):t.full}else{const a=++turn;q.push(a);const l=q.length;last=t=>t.wait(a,l)}draw()};
+$('out').onclick=()=>{if(q.length){const a=q.shift();last=t=>t.call(a)}else{const k=CAP---n;last=t=>t.out+t.left(k)}draw()};
+renders.push(draw);
+}
+
+/* Cuentas */
+{
+const el=$('d-acc'),SYS=['Google Workspace','cPanel','Microsoft'];let op='new',fail=false,st=['','',''],busy=false;
+const W={es:{new:'Crear cuenta',pw:'Cambiar clave',run:'Enviar solicitud',again:'Reintentar cPanel',sim:'Que falle cPanel',wait:'En espera',busy:'En curso',bad:'No respondió',ok:{new:'Cuenta creada',pw:'Clave cambiada'},done:'Listo en los tres sistemas.',part:'Dos listos. Solo falta reintentar cPanel.',who:'Persona de ejemplo, persona@ejemplo.cl'},
+en:{new:'Create account',pw:'Change password',run:'Send request',again:'Retry cPanel',sim:'Make cPanel fail',wait:'Waiting',busy:'In progress',bad:'No response',ok:{new:'Account created',pw:'Password changed'},done:'Done in all three systems.',part:'Two done. Only cPanel needs a retry.',who:'Sample person, persona@ejemplo.cl'}};
+const draw=f=>{const t=W[L()],part=!busy&&st[1]==='bad',done=st.every(s=>s==='ok');
+el.innerHTML=`<div class="row"><div class="row left">${['new','pw'].map(o=>`<button type="button" data-op="${o}" aria-pressed="${op===o}" ${busy?'disabled':''}>${t[o]}</button>`).join('')}</div><label class="tick"><input type="checkbox" ${fail?'checked':''} ${busy?'disabled':''}> ${t.sim}</label></div>
+<p>${t.who}</p><ul class="list">${SYS.map((s,i)=>{const x=st[i];return `<li>${s}<span class="st ${x==='busy'?'wait':x}">${x==='ok'?t.ok[op]:x==='bad'?t.bad:x==='busy'?t.busy:t.wait}</span></li>`}).join('')}</ul>
+<div role="status">${done?`<div class="note ok">${t.done}</div>`:part?`<div class="note bad">${t.part}</div>`:''}</div><div><button type="button" class="go" ${busy?'disabled':''}>${busy?t.busy:part?t.again:t.run}</button></div>`;
+el.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{op=b.dataset.op;st=['','',''];draw(`[data-op=${op}]`)});
+el.querySelector('input').onchange=e=>{fail=e.target.checked;st=['','',''];draw('input')};
+el.querySelector('.go').onclick=()=>{busy=true;if(part){st[1]='busy';draw();later('a',[[900,()=>{st[1]='ok';busy=false;draw('.go')}]]);return}
+st=['busy','busy','busy'];draw();later('a',[[600,()=>{st[0]='ok';draw()}],[1100,()=>{st[2]='ok';draw()}],[1700,()=>{st[1]=fail?'bad':'ok';busy=false;draw('.go')}]])};
+if(f)el.querySelector(f).focus()};
+renders.push(()=>draw());
+}
+
+/* Pasajeros NFC */
+{
+const el=$('d-nfc'),PAX=['Ana R.','Bruno C.','Camila D.','Diego F.','Elena M.'];let aboard=new Set(),central=new Set(),on=true,pend=[],msg=null;
+const put=m=>m.up?central.add(m.i):central.delete(m.i);
+const W={es:{drv:'En la van',tap:'Toca una tarjeta',sig:'Sin señal',ops:'En operaciones',of:'a bordo',pend:k=>k===1?'1 registro por enviar':`${k} registros por enviar`,sent:k=>k===1?'Volvió la señal. Se envió 1 registro.':`Volvió la señal. Se enviaron ${k} registros.`,up:p=>`Subió ${p}`,down:p=>`Bajó ${p}`,q:' Guardado sin señal.',none:'Nadie ha subido.',live:'Al día'},
+en:{drv:'In the van',tap:'Tap a card',sig:'No signal',ops:'At operations',of:'on board',pend:k=>k===1?'1 record to send':`${k} records to send`,sent:k=>k===1?'Signal is back. 1 record sent.':`Signal is back. ${k} records sent.`,up:p=>`${p} got on`,down:p=>`${p} got off`,q:' Saved offline.',none:'Nobody on board yet.',live:'Up to date'}};
+const draw=f=>{const t=W[L()];
+el.innerHTML=`<div class="cols"><div><strong>${t.drv}</strong><span>${t.tap}</span><div class="row left">${PAX.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${aboard.has(i)}">${p}</button>`).join('')}</div><label class="tick"><input type="checkbox" ${on?'':'checked'}> ${t.sig}</label></div>
+<div><strong>${t.ops}</strong><div><span class="big">${central.size}</span> ${t.of}</div><span class="st ${on?'ok':'wait'}" style="text-align:left">${pend.length?t.pend(pend.length):on?t.live:t.sig}</span><span>${[...central].map(i=>PAX[i]).join(', ')||(pend.length?'':t.none)}</span></div></div>
+<div role="status">${msg?`<div class="note ${on?'ok':'wait'}">${msg(t)}</div>`:''}</div>`;
+el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,up=!aboard.has(i),off=!on;up?aboard.add(i):aboard.delete(i);off?pend.push({i,up}):put({i,up});msg=t=>(up?t.up(PAX[i]):t.down(PAX[i])).replace(/([^.])$/,'$1.')+(off?t.q:'');draw(`[data-i="${i}"]`)});
+el.querySelector('input').onchange=e=>{on=!e.target.checked;if(on&&pend.length){const k=pend.length;pend.forEach(put);pend=[];msg=t=>t.sent(k)}else msg=null;draw('input')};
+if(f)el.querySelector(f).focus()};
+renders.push(()=>draw());
+}
+
+/* AutoTest */
+{
+const el=$('d-at');let fail=false,st=['','',''],busy=false;
+const W={es:{n:['Reglas del código','Conexión con la base de datos','Reserva completa en el navegador'],sim:'Simular una falla',go:'Subir el código',busy:'Revisando',ok:'Pasa',bad:'Falla en «Elegir hora»',sent:'Todo pasa. El código se sube.',stop:'El código no se sube. La falla está en «Elegir hora».'},
+en:{n:['Code rules','Database connection','Full booking in the browser'],sim:'Simulate a failure',go:'Push the code',busy:'Checking',ok:'Passes',bad:'Fails at “Pick a time”',sent:'Everything passes. The code is pushed.',stop:'The code is not pushed. The failure is at “Pick a time”.'}};
+const draw=f=>{const t=W[L()],end=!busy&&st[2];
+el.innerHTML=`<ul class="list">${t.n.map((s,i)=>`<li>${s}<span class="st ${st[i]}">${st[i]==='ok'?t.ok:st[i]==='bad'?t.bad:busy?'…':''}</span></li>`).join('')}</ul><div role="status">${end?`<div class="note ${st[2]}">${st[2]==='ok'?t.sent:t.stop}</div>`:''}</div>
+<div class="row"><button type="button" class="go" ${busy?'disabled':''}>${busy?t.busy:t.go}</button><label class="tick"><input type="checkbox" ${fail?'checked':''} ${busy?'disabled':''}> ${t.sim}</label></div>`;
+el.querySelector('input').onchange=e=>{fail=e.target.checked;st=['','',''];draw('input')};
+el.querySelector('.go').onclick=()=>{busy=true;st=['','',''];draw();later('t',[[500,()=>{st[0]='ok';draw()}],[1000,()=>{st[1]='ok';draw()}],[1700,()=>{st[2]=fail?'bad':'ok';busy=false;draw('.go')}]])};
+if(f)el.querySelector(f).focus()};
+renders.push(()=>draw());
+}
+
+const lang=l=>{root.lang=l;$('b-es').setAttribute('aria-pressed',l==='es');$('b-en').setAttribute('aria-pressed',l==='en');renders.forEach(r=>r())};
 for(const l of['es','en'])$('b-'+l).onclick=()=>{lang(l);try{localStorage.setItem('lang',l)}catch{}};
 let s;try{s=localStorage.getItem('lang')}catch{}
 lang(s==='es'||s==='en'?s:(navigator.language||'').startsWith('es')?'es':'en');
