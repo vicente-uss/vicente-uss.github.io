@@ -117,10 +117,10 @@ nav{gap:0 16px}nav a{font-size:15px}nav a[href='#contacto']{display:none}nav a:f
 <div class="hero">
 <figure class="photo"><img src="img/expo.webp" width="740" height="925" alt="Vicente junto al afiche de AforoFit en la expo de proyectos / Vicente next to the AforoFit poster at the project expo"></figure>
 <div class="intro">
-<p class="es">Soy Vicente Galleguillos, estudiante de Ingeniería Civil Informática en la Universidad San Sebastián, en Santiago de Chile. Lideré el equipo de cinco que hizo AforoFit.</p>
-<p class="en">I’m Vicente Galleguillos, a computer engineering student at Universidad San Sebastián in Santiago, Chile. I led the team of five that built AforoFit.</p>
-<p class="es">Programo con Claude Code y Codex. También hago integraciones con APIs y asistentes con IA.</p>
-<p class="en">I build with Claude Code and Codex. I also work on API integrations and AI assistants.</p>
+<p class="es">Soy Vicente Galleguillos, estudiante de Ingeniería Civil Informática en la Universidad San Sebastián, en Santiago de Chile. Lideré un equipo de cinco que hizo AforoFit.</p>
+<p class="en">I’m Vicente Galleguillos, a computer engineering student at Universidad San Sebastián in Santiago, Chile. I led a team of five that built AforoFit.</p>
+<p class="es">Sé cómo lograr que la IA haga exactamente lo que se busca. Defino el problema, la guío y compruebo el resultado.</p>
+<p class="en">I know how to get AI to do exactly what’s needed. I define the problem, guide it and check the result.</p>
 <p class="es">El contador funciona como la entrada del gimnasio. Pasa credenciales hasta que se llene.</p>
 <p class="en">The counter works like the gym entrance. Tap cards until it fills up.</p>
 <div class="links"><a href="mailto:vicenteignolivares@gmail.com"><span class="es">Escríbeme</span><span class="en">Email me</span></a><a href="https://www.linkedin.com/in/vicente-galleguillos-950876209/">LinkedIn</a><a href="https://github.com/vicente-uss">GitHub</a></div>
@@ -203,10 +203,10 @@ nav{gap:0 16px}nav a{font-size:15px}nav a[href='#contacto']{display:none}nav a:f
 </div></section>
 
 <section class="how"><div class="w head">
-<h2><span class="es">Cómo programo</span><span class="en">How I work</span></h2>
+<h2><span class="es">Cómo trabajo</span><span class="en">How I work</span></h2>
 <div class="copy">
-<p class="es">Uso Claude Code y Codex. Yo defino qué se construye y reviso el resultado. En AforoFit, las pruebas corren antes de integrar cada cambio.</p>
-<p class="en">I use Claude Code and Codex. I decide what gets built and review the result. In AforoFit, the tests run before each change is merged.</p>
+<p class="es">Primero entiendo qué se necesita y lo dejo por escrito. Después guío a la IA, con herramientas como Claude Code y Codex, y reviso lo que entrega. En AforoFit, las pruebas corren antes de integrar cada cambio.</p>
+<p class="en">First I work out what’s needed and write it down. Then I guide the AI, with tools like Claude Code and Codex, and review what it delivers. In AforoFit, the tests run before each change is merged.</p>
 <p class="es">Partí hace un año en soporte TI y hoy también desarrollo software en el trabajo.</p>
 <p class="en">I started a year ago in IT support and now I also develop software at work.</p>
 </div></div></section>
@@ -258,8 +258,8 @@ $('people').innerHTML='<i></i>'.repeat(CAP);
 const T={es:{left:k=>k===1?'Queda 1 cupo.':`Quedan ${k} cupos.`,full:'Entrada registrada. El gimnasio está lleno.',in:'Entrada registrada. ',out:'Salida registrada. ',wait:(a,l)=>`Está lleno. Te toca el turno ${a}. En espera: ${l}.`,call:a=>`Salió alguien. Entra el turno ${a}.`},
 en:{left:k=>k===1?'1 spot left.':`${k} spots left.`,full:'Entry recorded. The gym is full.',in:'Entry recorded. ',out:'Exit recorded. ',wait:(a,l)=>`It’s full. You get turn ${a}. Waiting: ${l}.`,call:a=>`Someone left. Turn ${a} goes in.`}};
 const draw=()=>{$('n').textContent=n;[...$('people').children].forEach((c,i)=>c.classList.toggle('on',i<n));$('gate').classList.toggle('full',n>=CAP);$('out').disabled=n===0;$('msg').textContent=last(T[L()])};
-$('in').onclick=()=>{if(n<CAP){const k=CAP-++n;last=t=>k?t.in+t.left(k):t.full}else{const a=++turn;q.push(a);const l=q.length;last=t=>t.wait(a,l)}draw()};
-$('out').onclick=()=>{if(q.length){const a=q.shift();last=t=>t.call(a)}else{const k=CAP---n;last=t=>t.out+t.left(k)}draw()};
+$('in').onclick=()=>{if(n<CAP){n++;const k=CAP-n;last=t=>k?t.in+t.left(k):t.full}else{const a=++turn;q.push(a);const l=q.length;last=t=>t.wait(a,l)}draw()};
+$('out').onclick=()=>{if(q.length){const a=q.shift();last=t=>t.call(a)}else{n--;const k=CAP-n;last=t=>t.out+t.left(k)}draw()};
 renders.push(draw);
 }
 
